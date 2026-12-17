@@ -244,10 +244,22 @@ export default function QuickToDoChecklistSection() {
 								const lastNewItemID = newItemIDs[newItemIDs.length - 1];
 								if (lastNewItemID) setItemPendingFocusID(lastNewItemID);
 							}}
-							onIndent={() => indentItem(item.id)}
-							onUnindent={() => unindentItem(item.id)}
-							onMoveUp={() => moveItemUp(item.id)}
-							onMoveDown={() => moveItemDown(item.id)}
+							onIndent={typedText => {
+								if (typedText !== item.text) editItemText(item.id, typedText);
+								indentItem(item.id);
+							}}
+							onUnindent={typedText => {
+								if (typedText !== item.text) editItemText(item.id, typedText);
+								unindentItem(item.id);
+							}}
+							onMoveUp={typedText => {
+								if (typedText !== item.text) editItemText(item.id, typedText);
+								moveItemUp(item.id);
+							}}
+							onMoveDown={typedText => {
+								if (typedText !== item.text) editItemText(item.id, typedText);
+								moveItemDown(item.id);
+							}}
 							onFocusPreviousItem={() => focusItemNextToItem(item.id, -1)}
 							onFocusNextItem={() => focusItemNextToItem(item.id, 1)}
 							onDelete={() => deleteItem(item.id)}

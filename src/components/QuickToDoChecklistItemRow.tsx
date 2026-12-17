@@ -22,10 +22,10 @@ interface Props {
 	onInsertBefore: (typedText: string) => void;
 	onInsertAfter: (typedText: string) => void;
 	onPasteListItems: (typedText: string, pastedListItems: PastedListItem[]) => void;
-	onIndent: () => void;
-	onUnindent: () => void;
-	onMoveUp: () => void;
-	onMoveDown: () => void;
+	onIndent: (typedText: string) => void;
+	onUnindent: (typedText: string) => void;
+	onMoveUp: (typedText: string) => void;
+	onMoveDown: (typedText: string) => void;
 	onFocusPreviousItem: () => boolean;
 	onFocusNextItem: () => boolean;
 	onDelete: () => void;
@@ -132,19 +132,19 @@ export default function QuickToDoChecklistItemRow({
 					}
 					else if (matchesAnyShortcut(event, SHORTCUTS.quickToDoChecklistIndent.unindent)) {
 						event.preventDefault();
-						onUnindent();
+						onUnindent(event.currentTarget.textContent ?? '');
 					}
 					else if (matchesAnyShortcut(event, SHORTCUTS.quickToDoChecklistIndent.indent)) {
 						event.preventDefault();
-						onIndent();
+						onIndent(event.currentTarget.textContent ?? '');
 					}
 					else if (matchesShortcut(event, SHORTCUTS.quickToDoChecklistReorder.moveUp)) {
 						event.preventDefault();
-						onMoveUp();
+						onMoveUp(event.currentTarget.textContent ?? '');
 					}
 					else if (matchesShortcut(event, SHORTCUTS.quickToDoChecklistReorder.moveDown)) {
 						event.preventDefault();
-						onMoveDown();
+						onMoveDown(event.currentTarget.textContent ?? '');
 					}
 									else if (matchesShortcut(event, SHORTCUTS.listItemNavigate.toPreviousListItem)) {
 							if (onFocusPreviousItem()) event.preventDefault();
