@@ -125,3 +125,20 @@
 .addItemInput {
 	flex: 1;
 }
+
+@media (max-width: 599px) {
+	.addItemForm {
+		flex-wrap: wrap;
+	}
+
+	.addItemInput {
+		flex-basis: 100%;
+		min-height: var(--touch-target-minimum-size);
+	}
+
+	.addItemButton {
+		flex-grow: 1;
+		flex-basis: 0;
+		min-height: var(--touch-target-minimum-size);
+	}
+}

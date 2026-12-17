@@ -278,11 +278,11 @@ export default function QuickToDoChecklistSection() {
 					enterKeyHint="done"
 					className={`field ${styles.addItemInput}`}
 				/>
-				<button type="submit" className="button primary">Add</button>
+				<button type="submit" className={`button primary ${styles.addItemButton}`}>Add</button>
 				{hasAnyCheckedItem(items) && (
 					<button
 						type="button"
-						className="button danger"
+						className={`button danger ${styles.addItemButton}`}
 						onClick={() => setIsDeleteCheckedConfirmOpen(true)}
 					>
 						Delete Checked
